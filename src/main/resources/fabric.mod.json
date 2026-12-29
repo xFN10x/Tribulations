@@ -1,0 +1,34 @@
+{
+	"schemaVersion": 1,
+	"id": "tribulations",
+	"version": "${version}",
+	"name": "Tribulations",
+	"description": "Give Trial Chambers some more purpose.",
+	"authors": [
+		"xFN10x"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "MIT",
+	"icon": "assets/tribulations/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"fn10.mods.tribulations.Tribulations"
+		],
+		"fabric-datagen": [
+			"fn10.mods.tribulations.datagen.TribulationsDataGenerator"
+		]
+	},
+	"mixins": [
+		"tribulations.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
