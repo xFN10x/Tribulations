@@ -37,6 +37,10 @@ public class TItems {
                             .add(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_ID, 7, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
                             .add(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_ID, -3.0F, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
                             .build())
+                    .component(
+                            DataComponents.ATTACK_ANIMATION,
+                            new SwingAnimation(SwingAnimationType.STAB, 12)
+                    )
                     .enchantable(15)
                     .component(DataComponents.WEAPON, new Weapon(1))
     );

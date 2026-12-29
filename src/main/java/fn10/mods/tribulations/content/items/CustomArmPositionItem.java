@@ -8,5 +8,5 @@ public interface CustomArmPositionItem {
     void poseRArm(HumanoidModel<AvatarRenderState> model);
     default void poseLArm(HumanoidModel<AvatarRenderState> model) {}
 
-
+    default boolean lowerArmOnSwing() {return true;};
 }

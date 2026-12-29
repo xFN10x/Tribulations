@@ -1,8 +1,9 @@
 package fn10.mods.tribulations.mixin;
 
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import fn10.mods.tribulations.content.items.CustomArmPositionItem;
 import fn10.mods.tribulations.reg.TItems;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer;
@@ -39,7 +40,11 @@ public abstract class TFPHAIR {
 
             ci.cancel();
         }
-
-
     }
+//    @WrapWithCondition(method = "submitArmWithItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/FirstPersonHandsAndItemsRenderer;applyItemArmTransform(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/entity/HumanoidArm;F)V"))
+//    public boolean dontResetHeightCheck(FirstPersonHandsAndItemsRenderer instance, PoseStack poseStack, HumanoidArm arm, float inverseArmHeight) {
+//        ItemStack attackingItem = Minecraft.getInstance().player.getItemInHand(Inte);
+//        boolean returning = !(attackingItem.getItem() instanceof CustomArmPositionItem capi && !capi.lowerArmOnSwing());
+//        return returning;
+//    }
 }

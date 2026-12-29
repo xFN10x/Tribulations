@@ -16,4 +16,9 @@ public class HalberdItem extends Item implements CustomArmPositionItem{
         model.rightArm.xRot = 74;
         model.leftArm.xRot = 238;
     }
+
+    @Override
+    public boolean lowerArmOnSwing() {
+        return false;
+    }
 }
