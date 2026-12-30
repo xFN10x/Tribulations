@@ -14,8 +14,8 @@ public class HalberdItem extends Item implements CustomArmPositionItem, UnOffhan
 
     @Override
     public void poseRArm(HumanoidModel<AvatarRenderState> model) {
-        model.rightArm.xRot = 74;
-        model.leftArm.xRot = 238;
+        model.rightArm.xRot = (float)Math.toRadians(-80);
+        model.leftArm.xRot = (float)Math.toRadians(-30);
     }
 
     @Override
