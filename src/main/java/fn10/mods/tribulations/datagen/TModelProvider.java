@@ -18,6 +18,5 @@ public class TModelProvider extends FabricModelProvider {
 
     @Override
     public void generateItemModels(ItemModelGenerators itemModelGenerators) {
-        itemModelGenerators.generateSpear(TItems.HALBERD.getA());
     }
 }

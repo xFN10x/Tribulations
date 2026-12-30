@@ -27,7 +27,7 @@ public class TItems {
     public static final Pair<Item, ResourceKey<Item>> HALBERD = make("halberd", HalberdItem::new,
             new Item.Properties()
                     .rarity(Rarity.EPIC)
-                    .durability(1200)
+                    .durability(1600)
                     .component(DataComponents.TOOL, MaceItem.createToolProperties())
                     .repairable(Items.HEAVY_CORE)
                     .component(DataComponents.ATTACK_RANGE, new AttackRange(2.0F, 5F, 2.0F, 7F, 0.125F, 0.5F))
@@ -39,7 +39,7 @@ public class TItems {
                             .build())
                     .component(
                             DataComponents.ATTACK_ANIMATION,
-                            new SwingAnimation(SwingAnimationType.STAB, 12)
+                            new SwingAnimation(SwingAnimationType.STAB, 20)
                     )
                     .enchantable(15)
                     .component(DataComponents.WEAPON, new Weapon(1))
