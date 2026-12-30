@@ -18,7 +18,7 @@ public class TServerPacketListenerMixin {
     @Shadow
     public ServerPlayer player;
 
-    @Inject(method = "handlePlayerAction", at = @At(value = "INVOKE", shift = At.Shift.AFTER, target = "Lnet/minecraft/server/level/ServerPlayer;isSpectator()Z", ordinal = 3), cancellable = true)
+    @Inject(method = "handlePlayerAction", at = @At(value = "INVOKE", shift = At.Shift.AFTER, target = "Lnet/minecraft/server/level/ServerPlayer;isSpectator()Z", ordinal = 1), cancellable = true)
     public void dontSwapOffhandCheck(ServerboundPlayerActionPacket packet, CallbackInfo ci) {
         if (player.getItemInHand(InteractionHand.MAIN_HAND).getItem() instanceof UnOffhandableItem)
             ci.cancel();

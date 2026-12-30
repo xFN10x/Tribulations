@@ -7,8 +7,10 @@ public class TribulationsDataGenerator implements DataGeneratorEntrypoint {
 	@Override
 	public void onInitializeDataGenerator(FabricDataGenerator fabricDataGenerator) {
 		FabricDataGenerator.Pack pack = fabricDataGenerator.createPack();
+
 		pack.addProvider(TModelProvider::new);
 
+		pack.addProvider(TLanguageProvider::new);
 		pack.addProvider(TItemTagProvider::new);
 	}
 }

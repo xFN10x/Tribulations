@@ -14,8 +14,10 @@ import net.minecraft.world.item.component.AttackRange;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.item.component.Weapon;
+import net.minecraft.world.level.block.Block;
 import oshi.util.tuples.Pair;
 
+import java.util.HashMap;
 import java.util.function.Function;
 
 import static fn10.mods.tribulations.Tribulations.id;
@@ -23,8 +25,9 @@ import static net.minecraft.world.item.Item.BASE_ATTACK_DAMAGE_ID;
 import static net.minecraft.world.item.Item.BASE_ATTACK_SPEED_ID;
 
 public class TItems {
+    public static HashMap<Item, String> enNames = null;
 
-    public static final Pair<Item, ResourceKey<Item>> HALBERD = make("halberd", HalberdItem::new,
+    public static final Pair<Item, ResourceKey<Item>> HALBERD = make("Halberd", "halberd", HalberdItem::new,
             new Item.Properties()
                     .rarity(Rarity.EPIC)
                     .durability(1600)
@@ -45,13 +48,20 @@ public class TItems {
                     .component(DataComponents.WEAPON, new Weapon(1))
     );
 
+    //---------------------------------------------
+
     public static void reg() {
 
     }
 
-    public static Pair<Item, ResourceKey<Item>> make(String id, Function<Item.Properties, Item> itemFactory, Item.Properties settings) {
+    public static Pair<Item, ResourceKey<Item>> make(String name, String id, Function<Item.Properties, Item> itemFactory, Item.Properties settings) {
         ResourceKey<Item> key = create(id);
-        return new Pair<>(register(key, itemFactory, settings), key);
+        Item item = register(key, itemFactory, settings);
+        if (Boolean.parseBoolean(System.getProperty("fabric.datagen"))) {
+            if (enNames == null) enNames = new HashMap<>();
+            enNames.put(item, name);
+        }
+        return new Pair<>(item, key);
     }
 
     public static Item register(ResourceKey<Item> itemKey, Function<Item.Properties, Item> itemFactory, Item.Properties settings) {

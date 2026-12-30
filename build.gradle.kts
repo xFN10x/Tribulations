@@ -82,5 +82,8 @@ loom {
 			mixinAgent.set(true)
 			jvmArguments.add("-XX:+AllowEnhancedClassRedefinition")
 		}
+		named("datagen") {
+			jvmArguments.add("-Dfabric.datagen=true")
+		}
 	}
 }

@@ -640,7 +640,7 @@
 			"scale": [2.25, 2.25, 2.25]
 		},
 		"firstperson_lefthand": {
-			"rotation": [-54, -47, -79],
+			"rotation": [141, 49, -109],
 			"translation": [-14, -9, -6.75],
 			"scale": [2.25, 2.25, 2.25]
 		},

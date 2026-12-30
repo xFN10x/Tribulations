@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "tribulations:block/chiseled_red_tuff_top",
+    "side": "tribulations:block/chiseled_red_tuff_side"
+  }
+}
