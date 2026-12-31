@@ -10,6 +10,7 @@ import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
 import net.minecraft.client.renderer.entity.state.ArmedEntityRenderState;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
+import net.minecraft.util.Ease;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.item.ItemStack;
@@ -31,14 +32,13 @@ public class TItemInHandLayerMixin<S extends ArmedEntityRenderState, M extends E
     public void checkHalberdSwingItem(S state, ItemStackRenderState item, ItemStack itemStack, HumanoidArm arm, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, CallbackInfo ci) {
         if (state.currentSwing != null && state.currentSwing.hand().asArm(state.mainArm) == arm && state.getMainHandItemStack().is(TItems.HALBERD.getA())){
             float swingAnimation = state.swingAnimation;
-            float lessprog1 = progress(swingAnimation, 0f, 0.25f);
-            float lessprog2 = progress(swingAnimation, 0.7f, 1f);
-            float prog1 = progress(swingAnimation, 0f, 0.7f);
-            float prog2 = progress(swingAnimation, 0.7f, 1f);
-           // poseStack.rotateDegrees(Axis.XN, (lessprog1-lessprog2) * 50);
-            poseStack.rotateDegrees(Axis.YN, (lessprog1-lessprog2) * 45);
-            poseStack.rotateDegrees(Axis.ZN, (lessprog1-lessprog2) * 20);
-            poseStack.translate(0, 0,(lessprog1-lessprog2) * 0.2);
+            float lessprog1 = Ease.outSine(progress(swingAnimation, 0f, 0.25f));
+            float prog1 = Ease.inSine(progress(swingAnimation, 0f, 0.7f));
+            float prog2 = Ease.inOutSine(progress(swingAnimation, 0.7f, 1f));
+            poseStack.rotateDegrees(Axis.ZP, (prog1-prog2) * 50);
+            poseStack.rotateDegrees(Axis.YP, (lessprog1-prog2) * 50);
+            //poseStack.rotateDegrees(Axis.ZN, (lessprog1-lessprog2) * 20);
+            poseStack.translate((lessprog1 - prog2) * 1.2,(lessprog1 - prog2) * 0.3,(lessprog1 - prog2) * .1);
         }
     }
 

@@ -70,10 +70,10 @@ public abstract class TFPHAIR {
             }
             sweepSwing = currentSwing;
 
-            float prog1 = Ease.outExpo(progress(attack, 0f, .2f))
-                    - Ease.inExpo(progress(attack, .7f, 1f));
-            float prog2 = Ease.outExpo(progress(attack, 0f, .7f))
-                    - Ease.inExpo(progress(attack, .7f, 1f));
+            float prog1 = Ease.outSine(progress(attack, 0f, .2f))
+                    - Ease.inOutSine(progress(attack, .7f, 1f));
+            float prog2 = Ease.outSine(progress(attack, 0f, .7f))
+                    - Ease.inOutSine(progress(attack, .7f, 1f));
 
             poseStack.translate(invert * -prog2 ,invert * Math.sin(prog2/Mth.PI/10),invert * Math.sin(prog2/Mth.PI/10) * 10);
 

@@ -7,8 +7,10 @@ import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
+import net.minecraft.util.Ease;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Debug;
@@ -49,18 +51,20 @@ public abstract class THumanoidModelMixin<T extends HumanoidRenderState> {
         }
     }
 
+
     @Inject(at = @At(value = "FIELD", shift = At.Shift.AFTER, opcode = Opcodes.PUTFIELD, target = "Lnet/minecraft/client/model/geom/ModelPart;xRot:F"), cancellable = true, method = "setupAttackAnimation")
     public void halberdAttackThirdPerson(T state, CallbackInfo ci, @Local(name = "swingArm") HumanoidArm swingArm, @Local(name = "swingAnimation") float swingAnimation) {
         if (state.rightHandItemStack.is(TItems.HALBERD.getA())) {
             ModelPart attackArm = getArm(swingArm);
             ModelPart otherArm = getArm(swingArm.getOpposite());
-            float lessprog1 = progress(swingAnimation, 0f, 0.25f);
-            float lessprog2 = progress(swingAnimation, 0.7f, 1f);
-            float prog1 = progress(swingAnimation, 0f, 0.7f);
-            float prog2 = progress(swingAnimation, 0.7f, 1f);
-            attackArm.yRot = (float)Math.toRadians(0 + ((prog1 - prog2) * -100));
-            otherArm.yRot = (float)Math.toRadians(0 + ((prog1 - prog2) * -20));
-            otherArm.xRot = (float) Mth.lerp(lessprog1-lessprog2, Math.toRadians(-30), attackArm.xRot);
+            float lessprog1 = Ease.outSine(progress(swingAnimation, 0f, 0.25f));
+            float prog1 = Ease.outSine(progress(swingAnimation, 0f, 0.7f));
+            float prog2 = Ease.inOutSine(progress(swingAnimation, 0.7f, 1f));
+            attackArm.yRot = (float)Math.toRadians(0 + ((prog1 - prog2) * -60));
+            attackArm.zRot = (float)Math.toRadians(0 + ((prog1 - prog2) * 10));
+            //attackArm.xRot = (float)Math.toRadians(0 + ((lessprog1 - lessprog2) * -30));
+            otherArm.yRot = (float)Math.toRadians(0 + ((lessprog1 - prog2) * 80));
+            otherArm.xRot = (float) Mth.lerp(prog1-prog2, Math.toRadians(10), attackArm.xRot);
 
             ci.cancel();
         }
