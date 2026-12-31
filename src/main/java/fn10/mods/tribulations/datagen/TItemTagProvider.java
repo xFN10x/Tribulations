@@ -15,7 +15,10 @@ public class TItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider registries) {
-builder(ItemTags.MELEE_WEAPON_ENCHANTABLE)
-        .add(TItems.HALBERD.getB());
+        builder(ItemTags.MELEE_WEAPON_ENCHANTABLE)
+                .add(TItems.HALBERD.getB());
+
+        builder(ItemTags.PARROT_POISONOUS_FOOD)
+                .add(TItems.TRIAL_COOKIE.getB());
     }
 }

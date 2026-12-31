@@ -22,15 +22,15 @@ public class TBlocks {
     public static HashMap<Block, String> enNames = null;
 
     public static final Triplet<Block, ResourceKey<Block>, Pair<BlockItem, ResourceKey<Item>>>
-            RED_TUFF = make( "Red Tuff",
+            RED_TUFF = makeDeco( "Red Tuff",
                 "red_tuff", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.TUFF)),
-            RED_TUFF_BRICKS = make("Red Tuff Bricks",
+            RED_TUFF_BRICKS = makeDeco("Red Tuff Bricks",
                 "red_tuff_bricks", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.TUFF)),
-            POLISHED_RED_TUFF = make("Polished Red Tuff",
+            POLISHED_RED_TUFF = makeDeco("Polished Red Tuff",
                 "polished_red_tuff", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.TUFF)),
-            CHISELED_RED_TUFF = make("Chiseled Red Tuff",
+            CHISELED_RED_TUFF = makeDeco("Chiseled Red Tuff",
                 "chiseled_red_tuff", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.TUFF)),
-            CHISELED_RED_TUFF_BRICKS = make("Chiseled Red Tuff Bricks",
+            CHISELED_RED_TUFF_BRICKS = makeDeco("Chiseled Red Tuff Bricks",
                 "chiseled_red_tuff_bricks", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.TUFF));
 
 
@@ -40,7 +40,7 @@ public class TBlocks {
 
     }
 
-    public static Triplet<Block, ResourceKey<Block>, Pair<BlockItem, ResourceKey<Item>>> make(String name, String id, Function<Block.Properties, Block> itemFactory, Block.Properties settings) {
+    public static Triplet<Block, ResourceKey<Block>, Pair<BlockItem, ResourceKey<Item>>> makeDeco(String name, String id, Function<Block.Properties, Block> itemFactory, Block.Properties settings) {
         ResourceKey<Block> key = createKey(id);
         Block block = register(key, itemFactory, settings);
         ResourceKey<Item> itemKey = createItemKey(id);
@@ -50,7 +50,7 @@ public class TBlocks {
             if (enNames == null) enNames = new HashMap<>();
             enNames.put(block, name);
         }
-
+TCreativeModeTabs.addDecoItem(blockItem);
         return new Triplet<>(block, key, new Pair<>(blockItem, itemKey));
     }
 

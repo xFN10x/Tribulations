@@ -9,6 +9,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.AttackRange;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
@@ -48,6 +49,12 @@ public class TItems {
                     .component(DataComponents.WEAPON, new Weapon(1))
     );
 
+    public static final Pair<Item, ResourceKey<Item>> TRIAL_COOKIE = make("Trial Cookie", "trial_cookie", Item::new,
+            new Item.Properties()
+                    .rarity(Rarity.RARE)
+                    .component(DataComponents.FOOD, new FoodProperties(4, 1, true))
+    );
+
     //---------------------------------------------
 
     public static void reg() {
@@ -61,6 +68,7 @@ public class TItems {
             if (enNames == null) enNames = new HashMap<>();
             enNames.put(item, name);
         }
+        TCreativeModeTabs.addNormalItem(item);
         return new Pair<>(item, key);
     }
 

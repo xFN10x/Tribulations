@@ -2,6 +2,7 @@ package fn10.mods.tribulations;
 
 import com.mojang.serialization.Lifecycle;
 import fn10.mods.tribulations.reg.TBlocks;
+import fn10.mods.tribulations.reg.TCreativeModeTabs;
 import fn10.mods.tribulations.reg.TItems;
 import net.fabricmc.api.ModInitializer;
 
@@ -19,6 +20,7 @@ public class Tribulations implements ModInitializer {
 	public void onInitialize() {
 		TItems.reg();
 		TBlocks.reg();
+		TCreativeModeTabs.reg();
 		LOGGER.info("Initialized Tribulations! Happy trialing!");
 	}
 
