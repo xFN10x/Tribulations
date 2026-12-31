@@ -21,23 +21,14 @@ import static fn10.mods.tribulations.Tribulations.id;
 
 public class TCreativeModeTabs {
     public static HashMap<String, String> enNames = null;
-    protected static ArrayList<ItemStack> buildingBlocks = new ArrayList<>();
-    protected static ArrayList<ItemStack> normal = new ArrayList<>();
+    protected static ArrayList<ItemLike> buildingBlocks = new ArrayList<>();
+    protected static ArrayList<ItemLike> normal = new ArrayList<>();
 
     public static void addNormalItem(ItemLike item) {
-        normal.add(new ItemStack(item));
+        normal.add(item);
     }
-
-    public static void addNormalItemStack(ItemStack stack) {
-        normal.add(stack);
-    }
-
     public static void addDecoItem(ItemLike item) {
-        buildingBlocks.add(new ItemStack(item));
-    }
-
-    public static void addDecoItemStack(ItemStack stack) {
-        buildingBlocks.add(stack);
+        buildingBlocks.add(item);
     }
 
     //--------------------------------------------------

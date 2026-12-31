@@ -1,24 +1,27 @@
 package fn10.mods.tribulations.reg;
 
+import fn10.mods.tribulations.content.consumeEffects.TrialCookieConsumeEffect;
 import fn10.mods.tribulations.content.items.HalberdItem;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.Mth;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.component.AttackRange;
-import net.minecraft.world.item.component.ItemAttributeModifiers;
-import net.minecraft.world.item.component.SwingAnimation;
-import net.minecraft.world.item.component.Weapon;
+import net.minecraft.world.item.component.*;
+import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 import net.minecraft.world.level.block.Block;
 import oshi.util.tuples.Pair;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.function.Function;
 
 import static fn10.mods.tribulations.Tribulations.id;
@@ -26,7 +29,6 @@ import static net.minecraft.world.item.Item.BASE_ATTACK_DAMAGE_ID;
 import static net.minecraft.world.item.Item.BASE_ATTACK_SPEED_ID;
 
 public class TItems {
-    public static HashMap<Item, String> enNames = null;
 
     public static final Pair<Item, ResourceKey<Item>> HALBERD = make("Halberd", "halberd", HalberdItem::new,
             new Item.Properties()
@@ -52,10 +54,13 @@ public class TItems {
     public static final Pair<Item, ResourceKey<Item>> TRIAL_COOKIE = make("Trial Cookie", "trial_cookie", Item::new,
             new Item.Properties()
                     .rarity(Rarity.RARE)
-                    .component(DataComponents.FOOD, new FoodProperties(4, 1, true))
+                    .food(new FoodProperties(4, 1, true), Consumables.defaultFood().onConsume(
+                            TrialCookieConsumeEffect.make()
+                    ).build())
     );
 
     //---------------------------------------------
+    public static HashMap<Item, String> enNames = null;
 
     public static void reg() {
 
