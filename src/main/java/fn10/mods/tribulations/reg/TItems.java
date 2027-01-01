@@ -30,6 +30,8 @@ import static net.minecraft.world.item.Item.BASE_ATTACK_SPEED_ID;
 
 public class TItems {
 
+    public static final HashMap<Item, String> enNames = new HashMap<>();
+
     public static final Pair<Item, ResourceKey<Item>> HALBERD = make("Halberd", "halberd", HalberdItem::new,
             new Item.Properties()
                     .rarity(Rarity.EPIC)
@@ -60,7 +62,6 @@ public class TItems {
     );
 
     //---------------------------------------------
-    public static HashMap<Item, String> enNames = null;
 
     public static void reg() {
 
@@ -70,7 +71,6 @@ public class TItems {
         ResourceKey<Item> key = create(id);
         Item item = register(key, itemFactory, settings);
         if (Boolean.parseBoolean(System.getProperty("fabric.datagen"))) {
-            if (enNames == null) enNames = new HashMap<>();
             enNames.put(item, name);
         }
         TCreativeModeTabs.addNormalItem(item);

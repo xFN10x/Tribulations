@@ -20,7 +20,7 @@ import java.util.function.Function;
 import static fn10.mods.tribulations.Tribulations.id;
 
 public class TCreativeModeTabs {
-    public static HashMap<String, String> enNames = null;
+    public static final HashMap<String, String> enNames = new HashMap<>();
     protected static ArrayList<ItemLike> buildingBlocks = new ArrayList<>();
     protected static ArrayList<ItemLike> normal = new ArrayList<>();
 
@@ -57,7 +57,6 @@ public class TCreativeModeTabs {
         String nameid = "creativeTab.tribulations." + id;
         CreativeModeTab built = register(key, builder.title(Component.translatable(nameid)));
         if (Boolean.parseBoolean(System.getProperty("fabric.datagen"))) {
-            if (enNames == null) enNames = new HashMap<>();
             enNames.put(nameid, name);
         }
         return new Pair<>(built, key);

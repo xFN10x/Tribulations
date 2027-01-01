@@ -19,11 +19,11 @@ import java.util.function.Supplier;
 import static fn10.mods.tribulations.Tribulations.id;
 
 public class TMobEffects {
+    public static final HashMap<MobEffect, String> enNames = new HashMap<>();
 
     public static final Holder<MobEffect> INSIGHT_EFFECT = make("Insight", "insight", InsightEffect::new);
 
     //---------------------------------------------
-    public static HashMap<MobEffect, String> enNames = null;
 
     public static void reg() {
 
@@ -33,7 +33,6 @@ public class TMobEffects {
         ResourceKey<MobEffect> key = create(id);
         MobEffect effect = supp.get();
         if (Boolean.parseBoolean(System.getProperty("fabric.datagen"))) {
-            if (enNames == null) enNames = new HashMap<>();
             enNames.put(effect, name);
         }
         return register(key, effect);

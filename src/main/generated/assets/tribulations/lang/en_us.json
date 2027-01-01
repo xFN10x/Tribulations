@@ -4,6 +4,10 @@
   "block.tribulations.polished_red_tuff": "Polished Red Tuff",
   "block.tribulations.red_tuff": "Red Tuff",
   "block.tribulations.red_tuff_bricks": "Red Tuff Bricks",
+  "creativeTab.tribulations.tribulations": "Tribulations",
+  "creativeTab.tribulations.tribulations_deco": "Tribulations Building Blocks",
+  "effect.tribulations.insight": "Insight",
   "item.tribulations.halberd": "Halberd",
-  "item.tribulations.trial_cookie": "Trial Cookie"
+  "item.tribulations.trial_cookie": "Trial Cookie",
+  "sound.tribulations.insight_effect": "Gains Insight"
 }

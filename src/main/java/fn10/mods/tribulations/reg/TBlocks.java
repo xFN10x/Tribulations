@@ -19,7 +19,7 @@ import static fn10.mods.tribulations.Tribulations.id;
 
 public class TBlocks {
 
-    public static HashMap<Block, String> enNames = null;
+    public static final HashMap<Block, String> enNames = new HashMap<>();
 
     public static final Triplet<Block, ResourceKey<Block>, Pair<BlockItem, ResourceKey<Item>>>
             RED_TUFF = makeDeco( "Red Tuff",
@@ -47,7 +47,6 @@ public class TBlocks {
         BlockItem blockItem = registerBlockItem(itemKey, block);
 
         if (Boolean.parseBoolean(System.getProperty("fabric.datagen"))) {
-            if (enNames == null) enNames = new HashMap<>();
             enNames.put(block, name);
         }
 TCreativeModeTabs.addDecoItem(blockItem);

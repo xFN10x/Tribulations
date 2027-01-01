@@ -36,6 +36,7 @@ public record TrialCookieConsumeEffect(float random) implements ConsumeEffect {
 
     @Override
     public boolean apply(final Level level, final @NonNull ItemStack stack, final LivingEntity user) {
+        float random = RandomSource.create().nextFloat();
         if (random > 0.9) {
             user.addEffect(new MobEffectInstance(TMobEffects.INSIGHT_EFFECT, MobEffectInstance.INFINITE_DURATION, 2));
             return true;

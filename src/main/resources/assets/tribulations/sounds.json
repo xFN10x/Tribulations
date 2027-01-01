@@ -1,0 +1,6 @@
+{
+  "insight_effect": {
+    "subtitle": "sound.tribulations.insight_effect",
+    "sounds": ["tribulations:insight_effect"]
+  }
+}
